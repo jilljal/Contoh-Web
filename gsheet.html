@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Digital — Biro Kewirausahaan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1E3A5F;
+      --primary-dark: #152943;
+      --accent: #D97706;
+      --accent-dark: #B45309;
+      --bg-page: #FFFFFF;
+      --bg-surface: #F8FAFC;
+      --bg-tint: #EFF6FF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius-card: 14px;
+      --radius-btn: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --container: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Typography & Section Layout */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section--surface {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .section-header--center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn--accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn--accent:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn--outline {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--primary);
+      background-color: var(--bg-surface);
+    }
+
+    .btn--sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn--wa {
+      background-color: #15803D;
+      color: #FFFFFF;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+    }
+
+    .btn--wa:hover {
+      background-color: #166534;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand__logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      display: block;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand__tag {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at top right, #FEF3C7 0%, rgba(255, 255, 255, 0) 42%),
+                  linear-gradient(180deg, var(--bg-surface) 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .hero__title span {
+      color: var(--accent-dark);
+    }
+
+    .hero__desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero__visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card--tall {
+      grid-column: span 2;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .hero-card--tall img {
+      height: 210px;
+    }
+
+    .hero-card__caption {
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Category Preview */
+    .category-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .cat-preview-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-preview-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-preview-card__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--bg-tint);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .cat-preview-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .cat-preview-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Tabs & Catalog Grid */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+
+    .product-card__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .product-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge--tersedia {
+      background-color: #DCFCE7;
+      color: #15803D;
+    }
+
+    .badge--preorder {
+      background-color: #FEF3C7;
+      color: #B45309;
+    }
+
+    .badge--habis {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .product-card__body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .product-card__cat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .product-card__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .product-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-card__footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-card__price {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    /* Information Page / Section */
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .info-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .info-card p,
+    .info-card li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .units-grid,
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+    }
+
+    .mini-card__tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .mini-card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-strip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Feedback / Kotak Saran */
+    .feedback-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-label span {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 16px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .alert-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-btn);
+      background-color: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #86EFAC;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .alert-success.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--primary);
+      color: #E2E8F0;
+      padding: 48px 0 28px;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer h4 {
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .footer p,
+    .footer li {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer li {
+      margin-bottom: 8px;
+    }
+
+    .footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer__bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    /* Product Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      padding: 24px;
+      clear: both;
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .variant-group {
+      margin: 14px 0;
+    }
+
+    .variant-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .variant-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .variant-chip {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .variant-chip.is-selected {
+      border-color: var(--primary);
+      background-color: var(--bg-tint);
+      color: var(--primary);
+    }
+
+    .specs-list {
+      margin: 12px 0 16px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .cp-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+
+    .cp-box strong {
+      color: var(--primary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1023px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .catalog-grid,
+      .units-grid,
+      .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 48px 0;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 16px;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--bg-surface);
+      }
+
+      .catalog-grid,
+      .info-grid-2,
+      .units-grid,
+      .activities-grid,
+      .form-row,
+      .modal-body,
+      .footer__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feedback-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="brand">
+        <span class="brand__logo">KWU</span>
+        <span>
+          <span class="brand__name">Biro Kewirausahaan</span>
+          <span class="brand__tag">Katalog Produk &amp; Unit Usaha</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        Menu
+      </button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#katalog">Katalog Produk</a></li>
+          <li><a href="#informasi">Informasi Biro</a></li>
+          <li><a href="#saran">Kotak Saran</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Pusat Katalog Resmi Biro Kewirausahaan</span>
+          <h1 class="hero__title">Karya &amp; Produk Unggulan <span>Unit Kewirausahaan</span></h1>
+          <p class="hero__desc">
+            Temukan beragam produk pilihan mulai dari merchandise, kriya, hingga kuliner yang dikelola langsung oleh unit dan anggota kewirausahaan. Cek detail, pilih variasi, dan pesan dengan mudah.
+          </p>
+          <div class="hero__actions">
+            <a href="#katalog" class="btn btn--primary">Lihat Katalog Produk</a>
+            <a href="#informasi" class="btn btn--outline">Tentang Biro</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <strong id="statProducts">Memuat...</strong>
+              <span>Produk Terdaftar</span>
+            </div>
+            <div class="stat">
+              <strong>4 Kategori</strong>
+              <span>Bidang Usaha</span>
+            </div>
+            <div class="stat">
+              <strong>Pesan Langsung</strong>
+              <span>Via Contact Person</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-card hero-card--tall">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Kaos dan merchandise resmi biro" />
+            <div class="hero-card__caption">
+              <span>Koleksi Apparel &amp; Merchandise</span>
+              <span>Unggulan</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=80" alt="Produk snack dan minuman unit usaha" />
+            <div class="hero-card__caption">
+              <span>Kuliner &amp; Snack</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=600&q=80" alt="Kriya dan perlengkapan custom" />
+            <div class="hero-card__caption">
+              <span>Kriya &amp; Custom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HIGHLIGHT PRODUK UNGGULAN / TERBARU -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Pilihan Sorotan</span>
+          <h2 class="section-title">Produk Unggulan &amp; Terbaru</h2>
+          <p class="section-subtitle">
+            Item favorit dan rilisan terbaru dari unit usaha yang paling sering dicari.
+          </p>
+        </div>
+        <div class="catalog-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. PREVIEW KATEGORI PRODUK -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Jelajahi Bidang</span>
+          <h2 class="section-title">Kategori Produk</h2>
+          <p class="section-subtitle">
+            Pilih kategori untuk menyaring produk pada katalog di bawah ini.
+          </p>
+        </div>
+        <div class="category-preview-grid" id="categoryPreviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN / SECTION KATEGORI & KATALOG PRODUK -->
+    <section id="katalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Etalase Lengkap</span>
+          <h2 class="section-title">Katalog Produk</h2>
+          <p class="section-subtitle">
+            Klik <strong>Lihat Detail</strong> pada produk untuk melihat variasi, spesifikasi, dan kontak pemesanan.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="categoryTabs" role="tablist" aria-label="Filter Kategori Produk"></div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. INFORMATION PAGE / SECTION -->
+    <section id="informasi" class="section section--surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Profil &amp; Kelembagaan</span>
+          <h2 class="section-title">Informasi Biro Kewirausahaan</h2>
+          <p class="section-subtitle">
+            Mengenal peran, visi misi, unit usaha anggota, serta agenda kewirausahaan yang dijalankan.
+          </p>
+        </div>
+
+        <div class="info-grid-2">
+          <article class="info-card">
+            <h3>Profil &amp; Pengenalan Biro</h3>
+            <p>
+              Biro Kewirausahaan merupakan unit penggerak kemandirian ekonomi dan inkubasi usaha bagi anggota maupun civitas. Kami mengelola katalog terpusat agar produk karya anggota mudah diakses, dipromosikan, dan dipesan secara transparan.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Visi, Misi &amp; Fungsi Biro</h3>
+            <p style="margin-bottom: 8px;"><strong>Visi:</strong> Menjadi pusat pengembangan kewirausahaan yang adaptif, kreatif, dan berkelanjutan.</p>
+            <ul>
+              <li>Menyediakan etalase digital dan kanal pemasaran bersama bagi unit usaha.</li>
+              <li>Mendorong inovasi produk, standar kualitas, dan pencatatan usaha yang rapi.</li>
+              <li>Menyelenggarakan pelatihan, bazar, dan kolaborasi kewirausahaan.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="section-header" style="margin-bottom: 18px;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">Unit Usaha / Anggota Terlibat</h3>
+        </div>
+        <div class="units-grid">
+          <div class="mini-card">
+            <span class="mini-card__tag">Unit Apparel</span>
+            <h4>Studio Merch &amp; PDH</h4>
+            <p>Produksi kaos, hoodie, lanyard, dan perlengkapan atribut kegiatan/organisasi.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card__tag">Unit Kriya &amp; Gift</span>
+            <h4>Kriya Nusantara &amp; Parcel</h4>
+            <p>Kerajinan tangan, buket/parcel custom, dan suvenir berbahan lokal pilihan.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card__tag">Unit Kuliner</span>
+            <h4>Dapur Kampus &amp; Snack</h4>
+            <p>Aneka camilan kemasan, roti/kue rumahan, dan minuman segar untuk acara maupun harian.</p>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-bottom: 18px;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">Kegiatan Kewirausahaan</h3>
+        </div>
+        <div class="activities-grid">
+          <div class="mini-card">
+            <span class="mini-card__tag">Agenda Rutin</span>
+            <h4>Bazar &amp; Booth Kewirausahaan</h4>
+            <p>Pameran produk langsung di lingkungan kampus dan momentum acara besar.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card__tag">Pengembangan</span>
+            <h4>Workshop Branding &amp; Foto Produk</h4>
+            <p>Pendampingan penyusunan katalog, penetapan harga pokok, dan promosi digital.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-card__tag">Kolaborasi</span>
+            <h4>Pre-Order &amp; Pesanan Instansi</h4>
+            <p>Pengadaan paket konsumsi, merchandise, atau bingkisan untuk kepanitiaan dan mitra.</p>
+          </div>
+        </div>
+
+        <div class="contact-strip">
+          <div>
+            <strong style="color: var(--primary); display: block; margin-bottom: 4px;">Kontak &amp; Media Sosial Resmi Biro</strong>
+            <span style="font-size: 0.88rem; color: var(--text-muted);">
+              Email: kwu@organisasi.ac.id &bull; Instagram: @kwu.resmi &bull; Layanan: Senin–Jumat (09.00–16.00 WIB)
+            </span>
+          </div>
+          <a href="https://wa.me/6281234567890?text=Halo%20Biro%20Kewirausahaan%2C%20saya%20ingin%20bertanya%20informasi%20umum." target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            Hubungi Admin Biro
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KOTAK SARAN DAN MASUKAN -->
+    <section id="saran" class="section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Aspirasi Pengunjung</span>
+          <h2 class="section-title">Kotak Saran &amp; Masukan</h2>
+          <p class="section-subtitle">
+            Punya ide produk, kritik, atau saran untuk pengembangan katalog dan unit usaha? Sampaikan di sini.
+          </p>
+        </div>
+
+        <div class="feedback-box">
+          <form id="feedbackForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fbName" class="form-label">Nama <span>(Opsional)</span></label>
+                <input type="text" id="fbName" name="name" class="form-control" placeholder="Contoh: Rina / Anonim" />
+              </div>
+              <div class="form-group">
+                <label for="fbContact" class="form-label">Email atau Kontak <span>(Opsional)</span></label>
+                <input type="text" id="fbContact" name="contact" class="form-control" placeholder="email@contoh.com atau No. HP" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fbCategory" class="form-label">Kategori Masukan</label>
+              <select id="fbCategory" name="category" class="form-control">
+                <option value="Saran Produk & Variasi">Saran Produk &amp; Variasi</option>
+                <option value="Kualitas & Harga">Kualitas &amp; Harga</option>
+                <option value="Layanan & Pemesanan">Layanan &amp; Pemesanan</option>
+                <option value="Tampilan & Fitur Website">Tampilan &amp; Fitur Website</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fbMessage" class="form-label">Pesan atau Deskripsi</label>
+              <textarea id="fbMessage" name="message" class="form-control" placeholder="Tuliskan saran, kritik, atau masukan Anda secara jelas..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--accent" style="width: 100%;">Kirim Masukan</button>
+
+            <div class="alert-success" id="feedbackSuccess" role="status" aria-live="polite">
+              Terima kasih! Masukan Anda telah tercatat dan akan ditinjau oleh tim Biro Kewirausahaan.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h4>Biro Kewirausahaan</h4>
+          <p>
+            Katalog digital resmi untuk memperkenalkan produk unit usaha, memudahkan pemesanan langsung, dan menghimpun masukan dari seluruh pengunjung.
+          </p>
+        </div>
+        <div>
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#katalog">Katalog Produk</a></li>
+            <li><a href="#informasi">Informasi Biro</a></li>
+            <li><a href="#saran">Kotak Saran &amp; Masukan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak &amp; Layanan</h4>
+          <ul>
+            <li>WhatsApp Admin: +62 812-3456-7890</li>
+            <li>Email: kwu@organisasi.ac.id</li>
+            <li>Instagram: @kwu.resmi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="yearNow"></span> Biro Kewirausahaan. Seluruh hak cipta dilindungi.</span>
+        <span>Katalog Digital Responsif</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. MODAL DETAIL PRODUK -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail produk">&times;</button>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // BARIS 842: Tempelkan URL Web App Google Apps Script kamu di sini
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbypYcEo9bC3uwVUti8-m3_mTCz-L2JzZ-mtDvaPMjY-rLTrBwbqHf7o9Ju03LrGIanO/exec";
+
+    let PRODUCTS = [];
+
+    const CATEGORIES = ["Semua", "Apparel & Merch", "Kuliner & Snack", "Kriya & Gift"];
+
+    const CATEGORY_PREVIEWS = [
+      { name: "Apparel & Merch", code: "AM", desc: "Kaos, lanyard, dan atribut kegiatan" },
+      { name: "Kuliner & Snack", code: "KS", desc: "Camilan, paket snack, dan minuman" },
+      { name: "Kriya & Gift", code: "KG", desc: "Totebag, kerajinan, dan bingkisan" },
+      { name: "Semua", code: "ALL", desc: "Lihat seluruh produk yang tersedia" }
+    ];
+
+    let activeCategory = "Semua";
+
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === "Tersedia") return "badge--tersedia";
+      if (status === "Pre-Order") return "badge--preorder";
+      return "badge--habis";
+    }
+
+    function renderProductCard(product) {
+      return `
+        <article class="product-card">
+          <div class="product-card__media">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <div class="product-card__top">
+              <span class="product-card__cat">${product.category}</span>
+              <span class="badge ${getStatusBadgeClass(product.status)}">${product.status}</span>
+            </div>
+            <h3 class="product-card__title">${product.name}</h3>
+            <p class="product-card__desc">${product.shortDesc}</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">${formatRupiah(product.basePrice)}</span>
+              <button type="button" class="btn btn--primary btn--sm" onclick="openProductModal('${product.id}')">
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeatured() {
+      const container = document.getElementById("featuredGrid");
+      const featuredItems = PRODUCTS.filter((p) => p.featured);
+      container.innerHTML = featuredItems.length
+        ? featuredItems.map(renderProductCard).join("")
+        : `<p style="color: var(--text-muted);">Belum ada produk unggulan.</p>`;
+    }
+
+    function renderCategoryPreviews() {
+      const container = document.getElementById("categoryPreviewGrid");
+      container.innerHTML = CATEGORY_PREVIEWS.map((cat) => `
+        <button type="button" class="cat-preview-card" onclick="selectCategoryFromPreview('${cat.name}')">
+          <div class="cat-preview-card__icon">${cat.code}</div>
+          <h3>${cat.name === "Semua" ? "Semua Produk" : cat.name}</h3>
+          <p>${cat.desc}</p>
+        </button>
+      `).join("");
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("categoryTabs");
+      tabsContainer.innerHTML = CATEGORIES.map((cat) => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${activeCategory === cat}"
+          class="tab-btn ${activeCategory === cat ? "is-active" : ""}"
+          onclick="setActiveCategory('${cat}')"
+        >
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const filtered = activeCategory === "Semua"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(renderProductCard).join("")
+        : `<p style="color: var(--text-muted);">Belum ada produk pada kategori ini.</p>`;
+    }
+
+    function setActiveCategory(category) {
+      activeCategory = category;
+      renderTabs();
+      renderCatalog();
+    }
+
+    function selectCategoryFromPreview(category) {
+      setActiveCategory(category);
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Modal Detail Produk & Variasi
+    const modalBackdrop = document.getElementById("productModal");
+    const modalContent = document.getElementById("modalContent");
+    const modalClose = document.getElementById("modalClose");
+
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      let selectedVariant = product.variants[0];
+
+      function buildWhatsappUrl(variant) {
+        const text = `Halo ${product.contactPerson.name}, saya ingin memesan produk dari Katalog Biro Kewirausahaan:\n- Produk: ${product.name}\n- Variasi (${product.variantLabel}): ${variant.label}\n- Harga: ${formatRupiah(variant.price)}`;
+        return `https://wa.me/${product.contactPerson.whatsapp}?text=${encodeURIComponent(text)}`;
+      }
+
+      function renderModalBody() {
+        modalContent.innerHTML = `
+          <div>
+            <img src="${product.image}" alt="${product.name}" class="modal-img" />
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">${product.category}</span>
+              <span class="badge ${getStatusBadgeClass(product.status)}">${product.status}</span>
+            </div>
+            <h2 id="modalTitle" style="font-size: 1.35rem; font-weight: 800; color: var(--primary); margin-bottom: 6px;">
+              ${product.name}
+            </h2>
+            <p id="modalPrice" style="font-size: 1.2rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 12px;">
+              ${formatRupiah(selectedVariant.price)}
+            </p>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">
+              ${product.description}
+            </p>
+
+            <div class="variant-group">
+              <span class="variant-label">${product.variantLabel}:</span>
+              <div class="variant-options" id="variantOptions">
+                ${product.variants.map((v, idx) => `
+                  <button
+                    type="button"
+                    class="variant-chip ${v.label === selectedVariant.label ? "is-selected" : ""}"
+                    data-idx="${idx}"
+                  >
+                    ${v.label}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <span class="variant-label">Spesifikasi &amp; Keunggulan:</span>
+              <ul class="specs-list">
+                ${product.specs.map((item) => `<li>${item}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="cp-box">
+              <div><strong>Contact Person:</strong> ${product.contactPerson.name}</div>
+              <div style="color: var(--text-muted); margin-top: 2px;">${product.contactPerson.role}</div>
+            </div>
+
+            <a
+              id="waOrderBtn"
+              href="${buildWhatsappUrl(selectedVariant)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--wa"
+            >
+              Pesan via WhatsApp
+            </a>
+          </div>
+        `;
+
+        modalContent.querySelectorAll(".variant-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            selectedVariant = product.variants[idx];
+            renderModalBody();
+          });
+        });
+      }
+
+      renderModalBody();
+      modalBackdrop.classList.add("is-open");
+      modalClose.focus();
+    }
+
+    function closeProductModal() {
+      modalBackdrop.classList.remove("is-open");
+    }
+
+    modalClose.addEventListener("click", closeProductModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeProductModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+        closeProductModal();
+      }
+    });
+
+    // Navbar Mobile Toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Kotak Saran & Masukan (otomatis masuk ke tab "Saran" di Google Sheets)
+    const feedbackForm = document.getElementById("feedbackForm");
+    const feedbackSuccess = document.getElementById("feedbackSuccess");
+
+    feedbackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const messageInput = document.getElementById("fbMessage");
+      const messageValue = messageInput.value.trim();
+
+      if (!messageValue) {
+        messageInput.focus();
+        alert("Silakan isi kolom pesan atau masukan terlebih dahulu.");
+        return;
+      }
+
+      const submitBtn = feedbackForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+
+      const payload = {
+        name: document.getElementById("fbName").value.trim(),
+        contact: document.getElementById("fbContact").value.trim(),
+        category: document.getElementById("fbCategory").value,
+        message: messageValue
+      };
+
+      try {
+        await fetch(SHEET_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        feedbackSuccess.classList.add("is-visible");
+        feedbackForm.reset();
+      } catch (err) {
+        alert("Gagal mengirim masukan. Periksa koneksi internet Anda.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Masukan";
+      }
+    });
+
+    // Ambil data produk dari Google Sheets saat halaman dimuat
+    async function loadProductsFromSheet() {
+      const featuredGrid = document.getElementById("featuredGrid");
+      const catalogGrid = document.getElementById("catalogGrid");
+      featuredGrid.innerHTML = `<p style="color: var(--text-muted);">Memuat produk...</p>`;
+      catalogGrid.innerHTML = `<p style="color: var(--text-muted);">Memuat katalog...</p>`;
+
+      try {
+        const res = await fetch(SHEET_API_URL);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.data)) {
+          PRODUCTS = json.data;
+        }
+      } catch (error) {
+        console.error("Gagal mengambil data dari Google Sheets:", error);
+      }
+
+      document.getElementById("statProducts").textContent = `${PRODUCTS.length} Produk`;
+      renderFeatured();
+      renderCatalog();
+    }
+
+    // Inisialisasi awal
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    renderCategoryPreviews();
+    renderTabs();
+    loadProductsFromSheet();
+  </script>
+</body>
+</html>
